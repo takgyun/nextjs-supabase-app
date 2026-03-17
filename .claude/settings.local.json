@@ -1,0 +1,11 @@
+{
+    "permissions": {
+        "allow": [
+            "mcp_supabase"
+        ]
+    },
+    "enableAllProjectMcpServers": true,
+    "enabledMcpjsonServers": [
+        "supabase"
+    ]
+}
