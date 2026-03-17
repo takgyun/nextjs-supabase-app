@@ -1,35 +1,24 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { updateProfile } from "@/lib/actions/profile";
-import type { Profile } from "@/lib/supabase/types";
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { updateProfile } from '@/lib/actions/profile';
+import type { Profile } from '@/lib/supabase/types';
 
-interface ProfileFormProps extends React.ComponentPropsWithoutRef<"div"> {
+interface ProfileFormProps extends React.ComponentPropsWithoutRef<'div'> {
   profile: Profile | null;
   email: string;
 }
 
-export function ProfileForm({
-  profile,
-  email,
-  className,
-  ...props
-}: ProfileFormProps) {
-  const [username, setUsername] = useState(profile?.username ?? "");
-  const [fullName, setFullName] = useState(profile?.full_name ?? "");
-  const [website, setWebsite] = useState(profile?.website ?? "");
-  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? "");
+export function ProfileForm({ profile, email, className, ...props }: ProfileFormProps) {
+  const [username, setUsername] = useState(profile?.username ?? '');
+  const [fullName, setFullName] = useState(profile?.full_name ?? '');
+  const [website, setWebsite] = useState(profile?.website ?? '');
+  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? '');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -55,14 +44,14 @@ export function ProfileForm({
         setTimeout(() => setSuccess(false), 3000);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "오류가 발생했습니다");
+      setError(err instanceof Error ? err.message : '오류가 발생했습니다');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn('flex flex-col gap-6', className)} {...props}>
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">프로필</CardTitle>
@@ -74,13 +63,7 @@ export function ProfileForm({
               {/* 이메일 (읽기전용) */}
               <div className="grid gap-2">
                 <Label htmlFor="email">이메일</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  disabled
-                  className="bg-gray-100"
-                />
+                <Input id="email" type="email" value={email} disabled className="bg-gray-100" />
               </div>
 
               {/* 사용자명 */}
@@ -132,12 +115,10 @@ export function ProfileForm({
               </div>
 
               {error && <p className="text-sm text-red-500">{error}</p>}
-              {success && (
-                <p className="text-sm text-green-500">프로필이 업데이트되었습니다</p>
-              )}
+              {success && <p className="text-sm text-green-500">프로필이 업데이트되었습니다</p>}
 
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "저장 중..." : "저장"}
+                {isLoading ? '저장 중...' : '저장'}
               </Button>
             </div>
           </form>

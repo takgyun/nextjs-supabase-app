@@ -1,11 +1,11 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getProfile } from "@/lib/actions/profile";
-import { ProfileForm } from "@/components/profile-form";
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { getProfile } from '@/lib/actions/profile';
+import { ProfileForm } from '@/components/profile-form';
 
 export const metadata = {
-  title: "프로필",
-  description: "사용자 프로필 관리",
+  title: '프로필',
+  description: '사용자 프로필 관리',
 };
 
 export default async function ProfilePage() {
@@ -17,7 +17,7 @@ export default async function ProfilePage() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect("/auth/login");
+    redirect('/auth/login');
   }
 
   // 프로필 데이터 조회
@@ -28,7 +28,7 @@ export default async function ProfilePage() {
       <div>
         <h1 className="text-3xl font-bold">프로필 관리</h1>
       </div>
-      <ProfileForm profile={profile} email={user.email ?? ""} />
+      <ProfileForm profile={profile} email={user.email ?? ''} />
       {error && <p className="text-red-500">{error}</p>}
     </div>
   );
