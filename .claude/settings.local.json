@@ -1,7 +1,7 @@
 {
     "permissions": {
         "allow": [
-            "mcp_supabase"
+            "Mcp_supabase"
         ]
     },
     "enableAllProjectMcpServers": true,
