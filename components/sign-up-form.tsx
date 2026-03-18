@@ -47,6 +47,26 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
     }
   };
 
+  const handleGoogleSignUp = async () => {
+    const supabase = createClient();
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (error) throw error;
+      // 성공 시 브라우저가 Google 페이지로 이동 → setIsLoading(false) 불필요
+    } catch (error: unknown) {
+      setError(error instanceof Error ? error.message : 'Google 회원가입 중 오류가 발생했습니다');
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className={cn('flex flex-col gap-6', className)} {...props}>
       <Card>
@@ -95,6 +115,27 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? 'Creating an account...' : 'Sign up'}
+              </Button>
+
+              {/* 구분선 */}
+              <div className="relative my-2">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground">또는</span>
+                </div>
+              </div>
+
+              {/* Google 회원가입 버튼 */}
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                disabled={isLoading}
+                onClick={handleGoogleSignUp}
+              >
+                Google로 회원가입
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">
